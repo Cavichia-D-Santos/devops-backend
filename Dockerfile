@@ -8,15 +8,15 @@ WORKDIR /app
 COPY package.json ./
 
 # Instalar dependências
-
+RUN npm install
 
 # Copiar código da aplicação
 COPY . .
 
 # Expor porta da aplicação
-EXPOSE 3000
+EXPOSE 3001
 
 
 
 # Comando para iniciar a aplicação
-CMD ["node", "index.js"]
+ENTRYPOINT ["npm","run","dev"]
